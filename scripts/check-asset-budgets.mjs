@@ -23,7 +23,7 @@ const budgets = [
   // is the copy the theme links.
   ['ALPS denim CSS (trimmed, loaded)', 'app/local/alps/css/main-denim.used.css', 130_000],
   // Readable source; raised from 34,000 in 3.42.4 for the Wide/Full width
-  // rules beside a sidebar and the links on dark Covers (33,738 -> 34,214 B).
+  // rules beside a sidebar and the links on dark Covers (33,738 -> 34,242 B).
   ['Site overrides CSS', 'assets/css/site-overrides.css', 34_500],
   ['Site overrides CSS (minified, loaded)', 'assets/css/site-overrides.min.css', 15_000],
   ['Responsive fixes CSS', 'assets/css/responsive-zoom-fixes.css', 8_000],

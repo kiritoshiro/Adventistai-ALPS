@@ -9,7 +9,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **No break-out beside a sidebar in the grid.** With the sidebar on the right (or left, not as a column), Wide and Full width blocks keep the article's width instead of running under the sidebar (`assets/css/site-overrides.css` section 18, body class `alps-has-sidebar`).
 - **Links on a dark Cover image are readable.** A link in the text of a dark Cover block (for example an automatically linked Bible reference) takes the text's colour, underlined, instead of the link blue. Buttons are unchanged.
 ### Changed
-- Asset budgets: side column CSS 2,500 → 2,800 B (`sidebar-rail.min.css` 2,637 B); readable `site-overrides.css` 34,000 → 34,500 B (34,214 B; the loaded minified copy stays under its 15,000 B budget).
+- Asset budgets: side column CSS 2,500 → 2,800 B (`sidebar-rail.min.css` 2,637 B); readable `site-overrides.css` 34,000 → 34,500 B (34,242 B; the loaded minified copy stays under its 15,000 B budget).
+
+## [3.42.3]
+### Fixed
+- **Admin post list: the "Bible books" column is readable again on wide screens.** 3.42.2 gave the title 28% of the table above 1280px, but with WordPress's fixed table layout the columns without a width (here the WP Bible Navigation taxonomy column) only get what is left, so "Bible books" shrank to 0px and its letters stacked vertically. Above 1280px the post table now uses the automatic layout, so no column is narrower than its longest word, whichever plugin adds it; the title still gets about 28%. The 783–1280px rules are unchanged.
 
 ## [3.42.2]
 ### Fixed
