@@ -24,6 +24,6 @@
     "terser": "5.51.2"
   },
   "dependencies": {
-    "@wordpress/browserslist-config": "^7.1.0"
+    "@wordpress/browserslist-config": "^7.2.0"
   }
 }
