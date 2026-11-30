@@ -44,7 +44,7 @@ a {
   border-bottom-style: solid !important;
   box-shadow: none !important;
 }
-/* Block buttons: no underline, only the border set in the block (inline). */
+/* Block buttons: only the border set in the block. */
 .text a.wp-block-button__link:not([style*="border-width"]) {
   border: 0 !important;
 }
@@ -164,13 +164,17 @@ button::after, button font::before {
   font-weight: 600 !important;
   line-height: 1.25;
 }
-/* Unless the block sets its own margin. :where() keeps the first-child rule below winning. */
+/* Unless set in the block; :where() lets the first-child rule win. */
 .text .wp-block-column :is(h1, h2, h3):where(:not([style*="margin-top"])) { margin-top: 2em !important; }
 .text .wp-block-column :is(h1, h2, h3):where(:not([style*="margin-bottom"])) { margin-bottom: .5em !important; }
 .text .wp-block-column h1 { font-size: 2rem !important; }
 .text .wp-block-column h2 { font-size: 1.625rem !important; }
 .text .wp-block-column h3 { font-size: 1.3125rem !important; }
 .text .wp-block-column > *:first-child { margin-top: 0 !important; }
+
+/* Extra class "alps-no-gap": columns edge to edge (no block gap setting). */
+.text .wp-block-columns.alps-no-gap { gap: 0; }
+.text .alps-no-gap > .wp-block-column { margin: 0; }
 
 /* Lists and quotes inside blocks */
 .text .wp-block-column ol,
@@ -565,6 +569,11 @@ html { scrollbar-gutter: stable; }
 .text .wp-block-cover:not(.is-light) .wp-block-cover__inner-container a:not(.wp-element-button):not(.wp-block-button__link) {
   color: inherit;
   text-decoration: underline;
+}
+/* Bible references there (WP Bible's span.bible-ref): the same colour. */
+.text .wp-block-cover:not(.is-light) .wp-block-cover__inner-container .bible-ref {
+  color: inherit;
+  border-bottom-color: currentColor;
 }
 
 /* ==========================================================================
