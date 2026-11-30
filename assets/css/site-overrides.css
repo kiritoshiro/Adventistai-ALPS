@@ -30,19 +30,23 @@ a {
    `.text a:hover` sets the width on all four sides, so any rule giving the
    other sides a style draws a full rectangle. The bottom stays pinned at 1px
    so it does not thicken to 2px on hover either. */
-.text a,
-.text a:hover,
-.text a:focus,
-.text a:active,
-.text a:hover:not(.o-inline-list a),
-.text .wp-block-column a,
-.text .wp-block-column a:hover {
+.text a:not(.wp-block-button__link),
+.text a:not(.wp-block-button__link):hover,
+.text a:not(.wp-block-button__link):focus,
+.text a:not(.wp-block-button__link):active,
+.text a:not(.wp-block-button__link):hover:not(.o-inline-list a),
+.text .wp-block-column a:not(.wp-block-button__link),
+.text .wp-block-column a:not(.wp-block-button__link):hover {
   border-top: 0 none !important;
   border-right: 0 none !important;
   border-left: 0 none !important;
   border-bottom-width: 1px !important;
   border-bottom-style: solid !important;
   box-shadow: none !important;
+}
+/* Block buttons: only the border set in the block or by the Outline style. */
+.text a.wp-block-button__link:not([style*="border-width"], .is-style-outline, .is-style-outline *) {
+  border: 0 !important;
 }
 .o-button, button, input[type="submit"] {
   transition: color .15s ease, background-color .15s ease, border-color .15s ease !important;
@@ -159,13 +163,18 @@ button::after, button font::before {
   text-transform: none !important;
   font-weight: 600 !important;
   line-height: 1.25;
-  margin-top: 2em !important;
-  margin-bottom: .5em !important;
 }
+/* Unless set in the block; :where() lets the first-child rule win. */
+.text .wp-block-column :is(h1, h2, h3):where(:not([style*="margin-top"])) { margin-top: 2em !important; }
+.text .wp-block-column :is(h1, h2, h3):where(:not([style*="margin-bottom"])) { margin-bottom: .5em !important; }
 .text .wp-block-column h1 { font-size: 2rem !important; }
 .text .wp-block-column h2 { font-size: 1.625rem !important; }
 .text .wp-block-column h3 { font-size: 1.3125rem !important; }
 .text .wp-block-column > *:first-child { margin-top: 0 !important; }
+
+/* Extra class "alps-no-gap": columns edge to edge (no block gap setting). */
+.text .wp-block-columns.alps-no-gap { gap: 0; }
+.text .alps-no-gap > .wp-block-column { margin: 0; }
 
 /* Lists and quotes inside blocks */
 .text .wp-block-column ol,
@@ -560,6 +569,11 @@ html { scrollbar-gutter: stable; }
 .text .wp-block-cover:not(.is-light) .wp-block-cover__inner-container a:not(.wp-element-button):not(.wp-block-button__link) {
   color: inherit;
   text-decoration: underline;
+}
+/* Bible references there (WP Bible's span.bible-ref): the same colour. */
+.text .wp-block-cover:not(.is-light) .wp-block-cover__inner-container .bible-ref {
+  color: inherit;
+  border-bottom-color: currentColor;
 }
 
 /* ==========================================================================
