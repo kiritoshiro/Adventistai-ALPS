@@ -25,9 +25,9 @@ const budgets = [
   // Readable source; raised from 34,000 in 3.42.4 for the Wide/Full width
   // rules beside a sidebar and the links on dark Covers (33,738 -> 34,242 B),
   // and to 35,500 in 3.42.5 for block buttons, column heading margins,
-  // "alps-no-gap" and Bible references on dark Covers (-> 35,201 B).
+  // "alps-no-gap" and Bible references on dark Covers (-> 35,265 B).
   ['Site overrides CSS', 'assets/css/site-overrides.css', 35_500],
-  // Loaded copy: raised from 15,000 in 3.42.5 (14,612 -> 15,243 B).
+  // Loaded copy: raised from 15,000 in 3.42.5 (14,612 -> 15,281 B).
   ['Site overrides CSS (minified, loaded)', 'assets/css/site-overrides.min.css', 15_500],
   ['Responsive fixes CSS', 'assets/css/responsive-zoom-fixes.css', 8_000],
   ['Responsive fixes CSS (minified, embedded)', 'assets/css/responsive-zoom-fixes.min.css', 4_000],

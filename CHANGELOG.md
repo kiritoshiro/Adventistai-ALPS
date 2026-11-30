@@ -5,13 +5,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [3.42.5]
 ### Fixed
-- **Buttons keep the border set in the block.** The article's link rule (`assets/css/site-overrides.css` section 2: underline only, `!important`) also matched block buttons, so an outline button (for example a white-bordered button on a photo) lost its border and other buttons got a 1px underline. Block buttons (`.wp-block-button__link`) are now left out of it: a button shows only the border set in the block, otherwise none.
+- **Buttons keep the border set in the block.** The article's link rule (`assets/css/site-overrides.css` section 2: underline only, `!important`) also matched block buttons, so an outline button (for example a white-bordered button on a photo) lost its border and other buttons got a 1px underline. Block buttons (`.wp-block-button__link`) are now left out of it: a button shows only the border set in the block, otherwise none; buttons in the Outline style (`is-style-outline`) are not reset and look as before.
 - **Headings in columns keep the margins set in the block.** Headings inside Columns got a 2em top and .5em bottom margin with `!important`, which overrode a margin chosen in the editor (for example a heading right under a label in a card). The defaults now apply only when the block sets no margin of its own; the first heading in a column still has no top margin.
 - **Bible references on a dark Cover image are readable.** WP Bible Navigation now marks references as `span.bible-ref` (dark blue, dotted underline) instead of links, so 3.42.4's dark-Cover link rule missed them (for example "Apr 21, 5" on a photo). They take the text's colour there too, with the dotted underline in the same colour.
 ### Added
 - **Columns that meet edge to edge.** WordPress ignores the Columns block's gap setting with this theme (`theme.json` has no block gap setting), so the extra CSS class `alps-no-gap` on a Columns block removes the space and the column margin between its columns (for example two photos side by side).
 ### Changed
-- Asset budgets: readable `site-overrides.css` 34,500 → 35,500 B (35,201 B); loaded `site-overrides.min.css` 15,000 → 15,500 B (15,243 B).
+- Asset budgets: readable `site-overrides.css` 34,500 → 35,500 B (35,265 B); loaded `site-overrides.min.css` 15,000 → 15,500 B (15,281 B).
 
 ## [3.42.4]
 ### Fixed

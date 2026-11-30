@@ -269,7 +269,7 @@ check('site-overrides.min.css: dark-Cover link rule skips both button classes', 
 // columns keeps its own margins, and "alps-no-gap" columns meet.
 $overrides = (string) file_get_contents(dirname(__DIR__, 2) . '/assets/css/site-overrides.min.css');
 check('site-overrides.min.css: the link underline skips block buttons', str_contains($overrides, '.text a:not(.wp-block-button__link),.text a:not(.wp-block-button__link):hover,') && ! preg_match('~(^|[},])\.text a,~', $overrides));
-check('site-overrides.min.css: block buttons have only their own border', str_contains($overrides, '.text a.wp-block-button__link:not([style*=border-width]){border:0!important}'));
+check('site-overrides.min.css: block buttons have only their own border, Outline style exempt', str_contains($overrides, '.text a.wp-block-button__link:not([style*=border-width],.is-style-outline,.is-style-outline *){border:0!important}'));
 check('site-overrides.min.css: column headings keep a top margin set in the block', str_contains($overrides, '.text .wp-block-column :is(h1,h2,h3):where(:not([style*=margin-top])){margin-top:2em!important}'));
 check('site-overrides.min.css: column headings keep a bottom margin set in the block', str_contains($overrides, ':where(:not([style*=margin-bottom])){margin-bottom:.5em!important}'));
 check('site-overrides.min.css: Bible references on a dark Cover take the text colour', str_contains($overrides, '.wp-block-cover__inner-container .bible-ref{color:inherit;border-bottom-color:currentColor}'));

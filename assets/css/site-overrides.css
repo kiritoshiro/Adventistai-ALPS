@@ -44,8 +44,8 @@ a {
   border-bottom-style: solid !important;
   box-shadow: none !important;
 }
-/* Block buttons: only the border set in the block. */
-.text a.wp-block-button__link:not([style*="border-width"]) {
+/* Block buttons: only the border set in the block or by the Outline style. */
+.text a.wp-block-button__link:not([style*="border-width"], .is-style-outline, .is-style-outline *) {
   border: 0 !important;
 }
 .o-button, button, input[type="submit"] {
