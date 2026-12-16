@@ -588,7 +588,9 @@ $rest('POST', "/wp/v2/posts/$author_post", ['alps_fields' => [
     'no_such_field' => 'x',
     'hero_carousel' => array_fill(0, 12, ['slide_heading' => 'Slide']),
 ]], $author);
-$same('author text is cleaned', 'Safe <b>bold</b>alert(1)', \App\Fields\Store::post($author_post, 'kicker'));
+// WordPress 7.2 also drops what is inside the script tag; older versions drop only the tag.
+$cleaned = version_compare(get_bloginfo('version'), '7.2', '>=') ? 'Safe <b>bold</b>' : 'Safe <b>bold</b>alert(1)';
+$same('author text is cleaned', $cleaned, \App\Fields\Store::post($author_post, 'kicker'));
 $same('bad choice saves the first choice', 'default', \App\Fields\Store::post($author_post, 'head_type'));
 $same('page-only field ignored on posts', [], $meta_snapshot($author_post, 'related'));
 $same('carousel capped at 9 rows', 9, count(\App\Fields\Store::post($author_post, 'hero_carousel')));
