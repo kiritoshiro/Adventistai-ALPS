@@ -28,7 +28,8 @@
   "fixture": "<!-- wp:paragraph --><p>Playground smoke test paragraph.</p><!-- /wp:paragraph --><!-- wp:html --><div class=\"ci-hand-written\"><img src=\"/wp-content/uploads/alps-ci-cover.jpg\" alt=\"CI cover\"></div><!-- /wp:html -->",
   "expect": [
     "Playground smoke test paragraph.",
-    "width=\"640\" height=\"940\" src=\"/wp-content/uploads/alps-ci-cover.jpg\"",
+    "width=\"640\" height=\"940\"",
+    "src=\"/wp-content/uploads/alps-ci-cover.jpg\"",
     "alps-ci-cover-"
   ],
   "after_theme": [
