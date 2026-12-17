@@ -36,9 +36,14 @@
     {
       "step": "runPHP",
       "code": "<?php\n// After the theme is active: author profiles on, with one author linked to the\n// admin account and credited on the default post, so the smoke test loads an\n// author page and old /author/ addresses.\nrequire '/wordpress/wp-load.php';\nupdate_option('permalink_structure', '/%postname%/');\n$id = \\App\\Authors\\Taxonomy::create(['name' => 'Playground Smoke Author', 'slug' => 'playground-smoke-author', 'description' => 'Smoke test author.', 'user' => 1]);\nif (is_wp_error($id)) { throw new Exception($id->get_error_message()); }\n\\App\\Authors\\Taxonomy::setForPost(1, [$id]);\n\\App\\Fields\\Store::setOption('alps_authors_enabled', 'true');\n\\App\\Fields\\Store::setOption('alps_authors_default', (string) $id);\n"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\n// The comments view twice in one request: a class declared in the view used to\n// end the second render with \"Cannot redeclare class\".\nrequire '/wordpress/wp-load.php';\nquery_posts(['p' => 1]);\nthe_post();\nforeach ([1, 2] as $round) {\n\t$html = \\Roots\\view('patterns.02-organisms.sections.comments')->render();\n\tif (!str_contains($html, 'c-comment__content')) { throw new Exception(\"comments view, render $round: no comment in the output\"); }\n}\n"
     }
   ],
   "front_paths": [
+    "/hello-world/",
     "/autorius/playground-smoke-author/"
   ],
   "redirects": [
