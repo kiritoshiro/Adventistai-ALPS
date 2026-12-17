@@ -3,6 +3,12 @@ A record of the changes made to `ALPS for Wordpress`.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.42.5]
+### Security
+- **Bundled PHP libraries updated.** Guzzle 7.19.1, PSR-7 2.13.8, Carbon 3.15.2, phpdotenv 5.8.1 and Symfony 7.4.27 replace versions with published security advisories. `composer audit` reports none.
+### Fixed
+- **Comments no longer break a page when they are rendered twice.** The comment list class was declared inside the comments template, so a second render in one request ended with "Cannot redeclare class ALPS_Walker_Comment". The class is now `App\CommentWalker` in its own file; the markup is unchanged. The Playground smoke test renders the template twice.
+
 ## [3.42.4]
 ### Fixed
 - **"Wide" and "Full width" blocks stay beside the left side column.** With Sidebar position "Left side column" (or its scaled form), a block set to Full width (for example a Columns or Cover block) was as wide as the window less the Sabbath column and centred on the article, so it ran over the widgets on the left and the Sabbath column on the right. `assets/css/sidebar-rail.css` now makes the content row a size container and gives such blocks the article's whole width (the row less the side column); Wide blocks are that less 2rem, at most 105rem as before. Checked by adding test blocks to a live page with the scaled side column: at 1300, 1700 and 2200px the full-width block ran from the column's edge to the Sabbath column's edge (before: 127px over each side at 1700px).
