@@ -59,6 +59,7 @@ class CommentWalker extends \Walker_Comment {
             $listItemClass = 'c-comment__children__list-item c-comment__children__list-item__depth-5';
         }
 
+        // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.Security.EscapeOutput.HeredocOutputNotEscaped -- HTML from WordPress's own comment functions, printed as Walker_Comment prints it; the rest is a numeric ID and fixed class names.
         echo <<<HTML
 <li class="$listItemClass comment u-spacing" id="comment-$comment->comment_ID">
   <div class="c-comment--inner u-border--left u-theme--border-color--darker" id="div-comment-$comment->comment_ID">
@@ -78,5 +79,6 @@ class CommentWalker extends \Walker_Comment {
   </div>
 </li>
 HTML;
+        // phpcs:enable
     }
 }
