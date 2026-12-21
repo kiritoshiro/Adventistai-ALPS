@@ -13,6 +13,7 @@
     if (!dialog) {
       dialog = document.createElement('dialog');
       dialog.className = 'alps-zoom';
+      dialog.setAttribute('aria-label', 'Padidintas paveikslėlis');
       dialog.innerHTML = '<button type="button" class="alps-zoom__close">Uždaryti</button><img class="alps-zoom__img" alt="" decoding="async">';
       dialog.addEventListener('click', function () { dialog.close(); });
       document.body.appendChild(dialog);

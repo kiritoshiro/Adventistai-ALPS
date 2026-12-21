@@ -2,7 +2,7 @@
   // Shared by the regular banner and the older featured-image layout choices.
   $imageHeaderTone = \App\HeaderTone::forAttachment($imageHeader['id']);
   $imageHeaderClass = 'alps-hero alps-hero--' . $imageHeader['fit']['mode'] . (!empty($imageHeader['tall']) ? ' alps-hero--tall' : '');
-  $imageHeaderFull = wp_get_attachment_image_url($imageHeader['id'], 'full');
+  $imageHeaderFull = esc_url_raw((string) wp_get_attachment_image_url($imageHeader['id'], 'full'));
   $imageHeaderAlt = trim((string) get_post_meta($imageHeader['id'], '_wp_attachment_image_alt', true)) ?: wp_strip_all_tags((string) $imageHeader['title']);
   $imageHeaderStyle = '--alps-hero-ratio:' . $imageHeader['fit']['ratio'] . ';--alps-hero-ink:' . $imageHeaderTone['ink'] . ';--alps-hero-scrim:' . $imageHeaderTone['scrim'];
 @endphp
