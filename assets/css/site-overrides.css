@@ -200,12 +200,15 @@ button::after, button font::before {
   overflow-wrap: break-word;
   hyphens: none;
 }
-/* Below this the multi-column article layout is stacked outright */
+/* Below this the multi-column article layout is stacked outright. Core keeps
+   columns on one line from 782px, so they must also wrap here, or 782-1100px
+   squeezed every column to an equal share instead of stacking them. */
 @media (max-width: 1100px) {
+  .text .wp-block-columns:not(.is-not-stacked-on-mobile) { flex-wrap: wrap !important; }
   .text .wp-block-column { flex-basis: 100% !important; min-width: 0; }
 }
-/* Clear main.scss's sibling gutter when core stacks columns; honor opt-out. */
-@media (max-width: 781px) {
+/* Clear main.scss's sibling gutter when columns stack; honor opt-out. */
+@media (max-width: 1100px) {
   .text .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column {
     margin-left: 0;
   }

@@ -2,6 +2,8 @@
   // Shared by the regular banner and the older featured-image layout choices.
   $imageHeaderTone = \App\HeaderTone::forAttachment($imageHeader['id']);
   $imageHeaderClass = 'alps-hero alps-hero--' . $imageHeader['fit']['mode'] . (!empty($imageHeader['tall']) ? ' alps-hero--tall' : '');
+  $imageHeaderFull = wp_get_attachment_image_url($imageHeader['id'], 'full');
+  $imageHeaderAlt = trim((string) get_post_meta($imageHeader['id'], '_wp_attachment_image_alt', true)) ?: wp_strip_all_tags((string) $imageHeader['title']);
   $imageHeaderStyle = '--alps-hero-ratio:' . $imageHeader['fit']['ratio'] . ';--alps-hero-ink:' . $imageHeaderTone['ink'] . ';--alps-hero-scrim:' . $imageHeaderTone['scrim'];
 @endphp
 {!! \App\HeaderTone::stylesheet() !!}
@@ -9,7 +11,14 @@
 <header class="c-page-header c-page-header__long u-theme--background-color--dark u-space--zero--top {{ $imageHeaderClass }}" style="{{ $imageHeaderStyle }}">
   <div class="alps-hero__blur" aria-hidden="true"></div>
   <div class="alps-hero__row">
-    <div class="alps-hero__media" aria-hidden="true"></div>
+    @if ($imageHeaderFull)
+      {{-- Opens the whole image: in a dialog (page-hero-zoom.js), or as a plain link without JavaScript. --}}
+      <a class="alps-hero__media alps-hero__zoom" href="{{ $imageHeaderFull }}" data-alps-hero-zoom data-alt="{{ $imageHeaderAlt }}" aria-label="Padidinti paveikslėlį">
+        <span class="alps-hero__zoom-icon" aria-hidden="true"></span>
+      </a>
+    @else
+      <div class="alps-hero__media" aria-hidden="true"></div>
+    @endif
     <div class="alps-hero__text">
       @if (!empty($imageHeader['kicker']))
         <span class="o-kicker">{{ $imageHeader['kicker'] }}</span>
@@ -31,3 +40,16 @@
     <div class="alps-hero__caption">{{ $imageHeader['caption'] }}</div>
   @endif
 </header>
+@if ($imageHeaderFull)
+  @php
+    // Embedded once after the header, like the sabbath timer: the minified copy
+    // (scripts/minify-assets.mjs), or the readable file under SCRIPT_DEBUG.
+    $imageHeaderZoom = get_template_directory() . '/assets/js/page-hero-zoom.min.js';
+    if ((defined('SCRIPT_DEBUG') && SCRIPT_DEBUG) || !is_readable($imageHeaderZoom)) {
+      $imageHeaderZoom = get_template_directory() . '/assets/js/page-hero-zoom.js';
+    }
+  @endphp
+  @if (is_readable($imageHeaderZoom))
+    <script>{!! file_get_contents($imageHeaderZoom) !!}</script>
+  @endif
+@endif

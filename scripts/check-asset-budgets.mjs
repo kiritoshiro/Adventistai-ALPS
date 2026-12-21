@@ -61,6 +61,8 @@ const budgets = [
   // Embedded only on pages whose header shows an image (page-header.blade.php).
   ['Page header image CSS', 'assets/css/page-hero.css', 3_500],
   ['Page header image CSS (minified, embedded)', 'assets/css/page-hero.min.css', 2_100],
+  // Embedded after a page header with an image: opens the image in a dialog.
+  ['Page header image zoom JS (minified, embedded)', 'assets/js/page-hero-zoom.min.js', 2_400],
   // Embedded on every page (App\SidebarPosition): the left-sidebar order and
   // the page header lined up with the article.
   ['Sidebar layout CSS (minified, embedded)', 'assets/css/sidebar-layout.min.css', 2_300],
