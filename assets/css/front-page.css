@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Front page grid: every block shares the same left and right edge, the same
+   gap between columns, the same space between sections and the same card frame.
+   Embedded on the front page only, after brand-identity.css (app/setup.php);
+   the minified copy is written by scripts/minify-assets.mjs. The !important
+   flags answer the ones in the blocks' own stylesheets.
+   ========================================================================== */
+body.home .c-article__body > .text {
+  --home-gap: clamp(1.25rem, 2.2vw, 2rem);
+  --home-section: clamp(2.25rem, 4vw, 3.5rem);
+  --home-radius: 12px;
+  --home-line: #e3e6ec;
+  --home-shadow: 0 2px 10px rgba(4, 19, 43, .05);
+}
+
+/* 1. Space between sections: one value. The spacer block would double it. */
+body.home .c-article__body > .text > * + * {
+  margin-top: var(--home-section) !important;
+}
+body.home .c-article__body > .text > .wp-block-spacer {
+  display: none;
+}
+body.home .c-article__body > .text > h2 + * {
+  margin-top: 1.25rem !important;
+}
+/* Rows of sliders are one group. */
+body.home .c-article__body > .text > .alps-latest-sliders + .alps-latest-sliders {
+  margin-top: var(--home-gap) !important;
+}
+
+/* 2. Edges and column gaps. */
+body.home .text > .wp-block-columns,
+body.home .text > .alps-latest-sliders {
+  gap: var(--home-gap) !important;
+}
+body.home .text > .wp-block-columns > .wp-block-column {
+  margin-left: 0 !important;
+}
+body.home .text > .alps-card-scroller,
+body.home .text > .alps-ytc {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin-right: 0;
+  margin-left: 0;
+}
+/* The frame clips the cards' shadows, so it reaches 8px past the edge; the
+   room it keeps below the cards comes off the space to the next section. */
+body.home .alps-card-scroller .alps-card-scroller__frame {
+  margin: 0 -8px -1.5rem;
+}
+@media (max-width: 600px) {
+  body.home .alps-card-scroller .alps-card-scroller__frame {
+    margin: 0 -12px -1.25rem;
+  }
+}
+body.home .alps-card-scroller .alps-card-scroller__head,
+body.home .alps-card-scroller .alps-card-scroller__heading {
+  margin-top: 0;
+  padding-right: 0;
+  padding-left: 0;
+}
+body.home .text .alps-epa-feeds {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: var(--home-gap) !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+@media (max-width: 700px) {
+  body.home .text .alps-epa-feeds {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* As many as fit: rows of videos stay in one line (site-overrides.css stacks
+   columns from 1100px down; other Columns blocks still do), cards three, then two and one across. */
+@media (min-width: 601px) {
+  body.home .text > .wp-block-columns:has(> .wp-block-column > .wpy-block) {
+    flex-wrap: nowrap !important;
+  }
+  body.home .text > .wp-block-columns:has(> .wp-block-column > .wpy-block) > .wp-block-column {
+    flex-basis: 0 !important;
+  }
+}
+body.home .text > .alps-latest-sliders {
+  display: flex;
+  flex-wrap: wrap;
+}
+body.home .text > .alps-latest-sliders > .alps-latest-slider {
+  flex: 1 1 11.5rem;
+  min-width: 0;
+}
+@container (max-width: 17rem) {
+  body.home .text .alps-latest-slider__post-title {
+    font-size: 1.1875rem;
+    line-height: 1.3;
+  }
+}
+@container (max-width: 14rem) {
+  body.home .text .alps-latest-slider__heading,
+  body.home .text .alps-latest-slider__body {
+    padding-right: .75rem;
+    padding-left: .75rem;
+  }
+  body.home .text .alps-latest-slider__controls {
+    padding-right: .25rem;
+    padding-left: .25rem;
+  }
+  body.home .text .alps-latest-slider__read-more {
+    white-space: nowrap;
+  }
+  body.home .text .alps-latest-slider__dots {
+    gap: .25rem;
+  }
+}
+
+/* 3. One frame for cards and videos. */
+body.home .text .alps-latest-slider,
+body.home .text .alps-epa-feed,
+body.home .text > .alps-ytc {
+  border: 1px solid var(--home-line);
+  border-radius: var(--home-radius);
+  box-shadow: var(--home-shadow);
+}
+body.home .text > .alps-ytc {
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+}
+body.home .text .alps-ytc__player,
+body.home .text .wpy-item .wpy-play,
+body.home .text .wpy-item .wpy-iframe {
+  border-radius: var(--home-radius) !important;
+}
+
+/* 4. Playlist titles above the video, like every other block's title. */
+body.home .text .wpy-block {
+  display: flex;
+  flex-direction: column;
+}
+body.home .text .wpy-block > .wpy-list-title {
+  order: -1;
+  margin: 0 0 .75rem;
+}
+
+/* 5. Slider pictures fill their 16:9 frame instead of floating in it. */
+body.home .text .alps-latest-slider__image-frame .alps-latest-slider__image {
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* 6. External posts: full-width rows instead of underlines of every length. */
+body.home .text .alps-epa-feeds .alps-epa-posts > li {
+  margin: 0 !important;
+  padding: .55rem 0 !important;
+  border-top: 1px solid var(--home-line);
+}
+body.home .text .alps-epa-feeds .alps-epa-posts > li:first-child {
+  padding-top: 0 !important;
+  border-top: 0;
+}
+body.home .text .alps-epa-feeds .alps-epa-posts > li:last-child {
+  padding-bottom: 0 !important;
+}
+html body.home .text .alps-epa-feeds .alps-epa-posts > li > a {
+  border-bottom: 0 none !important;
+}

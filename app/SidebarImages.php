@@ -52,14 +52,14 @@ class SidebarImages
         'single-side' => [[700, 100, 32], [1000, 81.31, 0], [1272, 28.17, 0], [1680, 32.57, 56], [null, 0, -492]],
         'post' => [[700, 100, 32], [1000, 81.31, 0], [1272, 48.74, 0], [1680, 53.14, 56], [null, 0, -837]],
         'footer' => [[700, 100, 32], [1272, 81.31, 0], [1680, 85.71, 56], [null, 0, -1384]],
-        // Sidebar position "Left side column" (sidebar-rail.css), above 1000px:
-        // the column is clamp(17rem, 17vw, 22rem) less its 1.25rem padding on
-        // both sides (its inner padding is removed); the article beside it is
-        // the content column less the side column and both gutters, at most
-        // 90rem. Up to 1000px the same as without it.
-        'rail-side' => [[700, 100, 47], [900, 81.31, 15], [1000, 81.31, 20], [1600, 0, -232], [2071, 17, 40], [null, 0, -312]],
-        'rail-single-side' => [[700, 100, 32], [1000, 81.31, 0], [1600, 0, -232], [2071, 17, 40], [null, 0, -312]],
-        'rail-post' => [[700, 100, 32], [1000, 81.31, 0], [1272, 81.31, 272], [1600, 85.71, 328], [2071, 68.71, 56], [2156, 85.71, 408], [null, 0, -1440]],
+        // Sidebar position "Left side column" (sidebar-rail-steps.css), above
+        // 700px: the opened strip of icons (20rem), then the column (40vw less
+        // 120px, 20rem, 20vw, 24rem) less its padding; the article beside it is
+        // the window less the Sabbath column (72px, 39vw less 396px, a seventh),
+        // the side column (68px as a strip) and both gutters, at most 90rem.
+        'rail-side' => [[700, 100, 47], [900, 0, -300], [1100, 40, 136], [1600, 0, -300], [1920, 20, 20], [null, 0, -364]],
+        'rail-single-side' => [[700, 100, 32], [900, 0, -300], [1100, 40, 136], [1600, 0, -300], [1920, 20, 20], [null, 0, -364]],
+        'rail-post' => [[700, 100, 32], [900, 95.6, 140], [1100, 55.6, -48], [1200, 95.6, 392], [1272, 56.6, -76], [1600, 61, -20], [1920, 65.71, 56], [2193, 85.71, 440], [null, 0, -1440]],
         // "Left side column, scaled like the Sabbath column" (sidebar-rail-scaled.css),
         // above 700px: a seventh of the window, laid out as 17rem less its padding
         // (14.5rem) and zoomed to fit, so 14.5/17 of 14.29vw; the article beside it
@@ -177,7 +177,7 @@ class SidebarImages
                 return -$px . 'px';
             }
             $share = rtrim(rtrim(sprintf('%.2F', $vw), '0'), '.') . 'vw';
-            return 0 === $px ? $share : 'calc(' . $share . ' - ' . $px . 'px)';
+            return 0 === $px ? $share : 'calc(' . $share . ($px < 0 ? ' + ' : ' - ') . abs($px) . 'px)';
         };
         $parts = [];
         $add = static function (?int $upTo, string $size) use (&$parts): void {

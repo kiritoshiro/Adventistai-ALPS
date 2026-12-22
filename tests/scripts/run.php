@@ -252,10 +252,10 @@ check('footer: the content column less the gutters, up to the 90rem measure', $f
 check('unknown layout: nothing', '' === SidebarImages::areaSizes('other'));
 // Sidebar position "Left side column".
 check('side column (rail) area types', 'rail-side' === SidebarImages::layout('sidebar-page', 'rail') && 'rail-side' === SidebarImages::layout('sidebar-posts', 'rail') && 'footer' === SidebarImages::layout('footer-region', 'rail') && 'side' === SidebarImages::layout('sidebar-page', 'right') && 'side' === SidebarImages::layout('sidebar-page', 'left'));
-$railSide = '(max-width: 700px) calc(100vw - 47px), (max-width: 900px) calc(81.31vw - 15px), (max-width: 1000px) calc(81.31vw - 20px), (max-width: 1600px) 232px, (max-width: 2071px) calc(17vw - 40px), 312px';
-check('side column (rail): clamp(17rem, 17vw, 22rem) less its padding above 1000px', $railSide === SidebarImages::areaSizes('rail-side'));
-check('side column (rail), a 250px image', '(max-width: 297px) calc(100vw - 47px), (max-width: 1000px) 250px, (max-width: 1600px) 232px, (max-width: 1705px) calc(17vw - 40px), 250px' === SidebarImages::areaSizes('rail-side', 250));
-$railPost = '(max-width: 700px) calc(100vw - 32px), (max-width: 1000px) 81.31vw, (max-width: 1272px) calc(81.31vw - 272px), (max-width: 1600px) calc(85.71vw - 328px), (max-width: 2071px) calc(68.71vw - 56px), (max-width: 2156px) calc(85.71vw - 408px), 1440px';
+$railSide = '(max-width: 700px) calc(100vw - 47px), (max-width: 900px) 300px, (max-width: 1100px) calc(40vw - 136px), (max-width: 1600px) 300px, (max-width: 1920px) calc(20vw - 20px), 364px';
+check('side column (rail): the opened strip, then 40vw - 120px, 20rem, 20vw and 24rem less its padding', $railSide === SidebarImages::areaSizes('rail-side'));
+check('side column (rail), a 250px image', '(max-width: 297px) calc(100vw - 47px), (max-width: 900px) 250px, (max-width: 965px) calc(40vw - 136px), 250px' === SidebarImages::areaSizes('rail-side', 250));
+$railPost = '(max-width: 700px) calc(100vw - 32px), (max-width: 900px) calc(95.6vw - 140px), (max-width: 1100px) calc(55.6vw + 48px), (max-width: 1200px) calc(95.6vw - 392px), (max-width: 1272px) calc(56.6vw + 76px), (max-width: 1600px) calc(61vw + 20px), (max-width: 1920px) calc(65.71vw - 56px), (max-width: 2193px) calc(85.71vw - 440px), 1440px';
 check('widgets under a post beside the side column (rail): the rest of the content column, at most 90rem', $railPost === SidebarImages::areaSizes('rail-post'));
 // Sidebar position "Left side column, scaled like the Sabbath column".
 check('scaled side column area types', 'rail-scaled-side' === SidebarImages::layout('sidebar-page', 'rail-scaled') && 'rail-scaled-side' === SidebarImages::layout('sidebar-posts', 'rail-scaled') && 'footer' === SidebarImages::layout('footer-region', 'rail-scaled'));

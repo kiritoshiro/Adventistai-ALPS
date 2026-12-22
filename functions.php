@@ -77,6 +77,7 @@ add_action('wp_head', [\App\LatestPostSlider::class, 'printHeadPreload'], 2);
 add_filter('wp_content_img_tag', [\App\LatestPostSlider::class, 'contentImageSizes'], 20);
 add_action('wp_footer', [\App\DeferredImages::class, 'printScript'], 20);
 \App\SidebarImages::register();
+\App\SideSections::register();
 \App\Fields\Store::register();
 \App\ThemePalette::register();
 \App\Fields\SettingsPage::register();

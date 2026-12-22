@@ -1,0 +1,131 @@
+/* Left side column (App\SidebarPosition, "Left side column"), after
+ * sidebar-rail.css in the same media query (above 700px): how the columns
+ * give way as the window narrows, so the article keeps its room.
+ *
+ *   1600px and up   Sabbath column a seventh, side column 20rem to 24rem
+ *   1600 to 1200px  the Sabbath column narrows to 4.5rem
+ *   1100 to 900px   the side column narrows to 15rem, its text stays readable
+ *   900 to 701px    the side column is a strip of icons; a click opens it over
+ *                   the article (assets/js/side-column.js)
+ *
+ * App\SidebarImages::LAYOUTS repeats these widths for the images' sizes.
+ */
+.alps-sidebar-rail {
+  /* A percentage of the box it is used in, like the rules it replaces
+     (responsive-zoom-fixes.css); --site-rail is the same in vw. */
+  --alps-sabbath: clamp(4.5rem, 39vw - 24.75rem, 100% / 7);
+  --site-rail: clamp(4.5rem, 39vw - 24.75rem, 100vw / 7);
+}
+.alps-sidebar-rail .l-wrap > .l-wrap__sabbath.l-sabbath {
+  flex-basis: var(--alps-sabbath) !important;
+  width: var(--alps-sabbath) !important;
+  max-width: var(--alps-sabbath) !important;
+}
+.alps-sidebar-rail .l-wrap:not(:has(> .l-wrap__sabbath))::after {
+  flex-basis: var(--alps-sabbath);
+}
+.alps-sidebar-rail .l-wrap > .l-sabbath.u-background-image--sabbath::after {
+  width: var(--alps-sabbath) !important;
+}
+/* The menu still leaves the Sabbath column in view. */
+.alps-sidebar-rail .l-wrap .l-wrap__content .c-drawer .c-drawer__container,
+.alps-sidebar-rail .l-wrap .l-wrap__content .c-drawer [class*="l-grid-wrap--"] {
+  width: calc(100% - var(--alps-sabbath)) !important;
+  max-width: none !important;
+}
+
+.alps-has-rail {
+  --alps-rail: clamp(15rem, 40vw - 7.5rem, clamp(20rem, 20vw, 24rem));
+}
+.alps-has-rail .l-main__content > .c-sidebar {
+  padding-inline: .625rem !important;
+}
+@media (max-width: 1100px) {
+  .alps-has-rail .l-main__content > .c-sidebar {
+    --side-pad: .625rem;
+    padding-inline: .5rem !important;
+  }
+}
+
+/* The strip of icons. Without scripts the column stays 15rem wide. */
+@media (max-width: 900px) and (scripting: enabled) {
+  .alps-has-rail {
+    --alps-rail: 4.25rem;
+  }
+  /* Clipped, not hidden: hidden would stop the strip from sticking. */
+  .alps-has-rail .l-wrap .l-main .l-main__content {
+    overflow: clip;
+  }
+  .alps-has-rail .l-main__content > .c-sidebar {
+    --side-pad: .75rem;
+    padding: 0 !important;
+  }
+  .alps-has-rail .l-main__content > .c-sidebar > div {
+    position: sticky;
+    top: var(--wp-admin--admin-bar--height, 0px);
+    z-index: 5;
+    box-sizing: border-box;
+    max-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px));
+    padding: .5rem !important;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+  }
+  .alps-has-rail .c-sidebar .alps-side-toggle {
+    display: flex;
+  }
+
+  /* Closed */
+  .alps-sidebar-rail.alps-has-rail .l-main__content > .c-sidebar:not(.is-open) .c-widget {
+    margin: .25rem 0 0 !important;
+    padding: 0 !important;
+    cursor: pointer;
+    background: none !important;
+    border: 0 !important;
+  }
+  .l-main__content > .c-sidebar:not(.is-open) .c-widget:not(:has(.alps-side__icon)),
+  .l-main__content > .c-sidebar:not(.is-open) .c-widget > :not(.alps-side, .alps-side__head, .c-block__heading-title),
+  .l-main__content > .c-sidebar:not(.is-open) .alps-side > :not(summary),
+  .l-main__content > .c-sidebar:not(.is-open) .alps-side > summary::after {
+    display: none !important;
+  }
+  .l-main__content > .c-sidebar:not(.is-open) .c-widget > .c-block__heading-title,
+  .l-main__content > .c-sidebar:not(.is-open) .alps-side__head {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 0 !important;
+  }
+  /* The names stay for screen readers. */
+  .l-main__content > .c-sidebar:not(.is-open) .c-widget .alps-side__title {
+    position: absolute;
+    flex: none;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .l-main__content > .c-sidebar:not(.is-open) .alps-side__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: .625rem;
+  }
+  .l-main__content > .c-sidebar:not(.is-open) .c-widget:hover .alps-side__icon,
+  .l-main__content > .c-sidebar:not(.is-open) .c-widget:focus-within .alps-side__icon {
+    color: #fff;
+    background: #2f557f;
+    stroke: currentColor;
+  }
+
+  /* Open: over the article, which does not move. */
+  .alps-has-rail .l-main__content > .c-sidebar.is-open > div {
+    width: 20rem;
+    padding: .5rem .625rem .75rem !important;
+    background: #eef1f5;
+    box-shadow: 4px 0 24px rgba(4, 19, 43, .25);
+  }
+  .alps-has-rail.u-theme--dark .l-main__content > .c-sidebar.is-open > div {
+    background: #1b1f27;
+  }
+}

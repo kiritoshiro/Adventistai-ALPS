@@ -14,14 +14,18 @@ const assets = [
   ['assets/css/page-hero.css', 'assets/css/page-hero.min.css'],
   ['assets/css/responsive-zoom-fixes.css', 'assets/css/responsive-zoom-fixes.min.css'],
   ['assets/css/brand-identity.css', 'assets/css/brand-identity.min.css'],
+  ['assets/css/front-page.css', 'assets/css/front-page.min.css'],
   ['assets/css/sabbath-timer.css', 'assets/css/sabbath-timer.min.css'],
   ['assets/css/campaign-band.css', 'assets/css/campaign-band.min.css'],
   ['assets/css/adv-search.css', 'assets/css/adv-search.min.css'],
   ['assets/css/sidebar-layout.css', 'assets/css/sidebar-layout.min.css'],
+  ['assets/css/side-sections.css', 'assets/css/side-sections.min.css'],
   ['assets/css/sidebar-rail.css', 'assets/css/sidebar-rail.min.css'],
+  ['assets/css/sidebar-rail-steps.css', 'assets/css/sidebar-rail-steps.min.css'],
   ['assets/css/sidebar-rail-scaled.css', 'assets/css/sidebar-rail-scaled.min.css'],
   ['assets/js/sabbath-timer.js', 'assets/js/sabbath-timer.min.js'],
   ['assets/js/slider-images.js', 'assets/js/slider-images.min.js'],
+  ['assets/js/side-column.js', 'assets/js/side-column.min.js'],
   ['assets/js/page-hero-zoom.js', 'assets/js/page-hero-zoom.min.js'],
 ];
 
