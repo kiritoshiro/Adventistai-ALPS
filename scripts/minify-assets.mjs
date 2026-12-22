@@ -22,6 +22,7 @@ const assets = [
   ['assets/css/sidebar-rail-scaled.css', 'assets/css/sidebar-rail-scaled.min.css'],
   ['assets/js/sabbath-timer.js', 'assets/js/sabbath-timer.min.js'],
   ['assets/js/slider-images.js', 'assets/js/slider-images.min.js'],
+  ['assets/js/page-hero-zoom.js', 'assets/js/page-hero-zoom.min.js'],
 ];
 
 const check = process.argv.includes('--check');
