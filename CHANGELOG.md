@@ -3,6 +3,10 @@ A record of the changes made to `ALPS for Wordpress`.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.43.1]
+### Changed
+- **The page header image starts at the text line.** On pages without a side column the whole image stood at the edge of the content column, however wide the window; it now starts where the page's text starts (the centred 90rem measure plus the gutter), with the blurred copy on both sides, and so does its caption. Pages with a side column already lined up and are unchanged, as are narrow headers with the title under the image.
+
 ## [3.43.0]
 ### Added
 - **The page header image opens enlarged.** In a page or post header with an image (`partials/image-header.blade.php`), the image is now a link to the full-size file (address checked with `esc_url_raw`): a click opens it in a dialog (named „Padidintas paveikslėlis“ for screen readers) over a dark backdrop, which closes with Esc, a click anywhere or „Uždaryti“, and focus returns to the header image. A magnifier icon shows on hover (always on touch screens). Ctrl/Cmd/Shift-clicks and browsers without `<dialog>` open the image itself; without JavaScript the link still works. The 2.2 KB script (`assets/js/page-hero-zoom.js`, minified copy embedded once after the header) carries its own CSS, because the embedded `page-hero.min.css` is near its budget. Asset budget: `page-hero-zoom.min.js` 2,400 B (2,226 B).
