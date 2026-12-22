@@ -32,6 +32,9 @@ const budgets = [
   // Denim bands and the front page's section headings.
   ['Identity CSS', 'assets/css/brand-identity.css', 5_000],
   ['Identity CSS (minified, embedded)', 'assets/css/brand-identity.min.css', 2_500],
+  // Embedded on the front page only: one grid for all of its blocks.
+  ['Front page CSS', 'assets/css/front-page.css', 5_500],
+  ['Front page CSS (minified, embedded)', 'assets/css/front-page.min.css', 3_500],
   ['Search CSS', 'assets/css/adv-search.css', 7_500],
   ['Search CSS (minified, embedded)', 'assets/css/adv-search.min.css', 5_000],
   ['Sabbath timer CSS', 'assets/css/sabbath-timer.css', 8_000],
@@ -66,6 +69,11 @@ const budgets = [
   // Embedded on every page (App\SidebarPosition): the left-sidebar order and
   // the page header lined up with the article.
   ['Sidebar layout CSS (minified, embedded)', 'assets/css/sidebar-layout.min.css', 2_300],
+  // Embedded on pages that show the side column (App\SideSections).
+  ['Side column cards CSS (minified, embedded)', 'assets/css/side-sections.min.css', 6_000],
+  // The plain left side column: how it narrows, and the strip of icons.
+  ['Side column steps CSS (minified, embedded)', 'assets/css/sidebar-rail-steps.min.css', 4_500],
+  ['Side column JS (minified, embedded)', 'assets/js/side-column.min.js', 1_800],
   // Embedded only when Sidebar position is Left side column (incl. dark-theme colours
   // and the header title over the article text). Raised from 2,400 for
   // lightningcss 1.33, which writes spaces inside calc() (2,389 -> 2,407 B).

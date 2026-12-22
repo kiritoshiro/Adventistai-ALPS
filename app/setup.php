@@ -29,11 +29,13 @@ add_action('wp_enqueue_scripts', function () {
  * stylesheet would be one more render-blocking request. The minified copy is
  * printed (see embedded_css()). The identity fixes and section headings
  * (brand-identity.css: logo clear space, front-page headings)
- * follow them.
+ * follow them, then the grid of a front page built from our blocks
+ * (front-page.css); the theme's other sites have a plain text page there.
  */
 add_action('wp_enqueue_scripts', function () {
     $css = embedded_css(get_template_directory() . '/assets/css/responsive-zoom-fixes.css')
-        . embedded_css(get_template_directory() . '/assets/css/brand-identity.css');
+        . embedded_css(get_template_directory() . '/assets/css/brand-identity.css')
+        . (is_front_page() && has_block('alps/latest-post-slider', get_queried_object_id()) ? embedded_css(get_template_directory() . '/assets/css/front-page.css') : '');
 
     if (wp_style_is('adventistai-overrides') && $css !== '') {
         wp_add_inline_style('adventistai-overrides', $css);

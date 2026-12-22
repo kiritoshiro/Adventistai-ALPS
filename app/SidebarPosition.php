@@ -27,7 +27,9 @@ if (! defined('ABSPATH')) {
  * "Left side column" (3.38.0) turns the sidebar into a full-height column at
  * the left edge of the window, below the logo bar and the header band, like
  * the Sabbath column on the right; the article is centred between the two.
- * The header band keeps its full width and usual layout.
+ * The header band keeps its full width and usual layout. In a narrower window
+ * first the Sabbath column gives way, then the side column, which ends up as
+ * a strip of icons (sidebar-rail-steps.css).
  *
  * "Left side column, scaled like the Sabbath column" (3.40.0) is that column
  * at a seventh of the window, as wide as the Sabbath column, from 701px up;
@@ -38,6 +40,8 @@ class SidebarPosition
 {
     const CSS = '/assets/css/sidebar-layout.css';
     const RAIL_CSS = '/assets/css/sidebar-rail.css';
+    const RAIL_STEPS_CSS = '/assets/css/sidebar-rail-steps.css';
+    const RAIL_JS = '/assets/js/side-column.js';
     const RAIL_SCALED_CSS = '/assets/css/sidebar-rail-scaled.css';
 
     /** Whether the page being rendered shows the widget sidebar. */
@@ -48,6 +52,7 @@ class SidebarPosition
         add_filter('body_class', [__CLASS__, 'bodyClass']);
         // After the responsive zoom fixes (priority 1000), which are the last layout rules.
         add_action('wp_enqueue_scripts', [__CLASS__, 'styles'], 1001);
+        add_action('wp_footer', [__CLASS__, 'script'], 20);
     }
 
     /** right (default), left, rail or rail-scaled. */
@@ -102,19 +107,33 @@ class SidebarPosition
         }
         $css = embedded_css(get_template_directory() . self::CSS);
         if (self::rail()) {
-            // Above 1000px, where the article and the sidebar sit side by side;
-            // the scaled column from 701px, like the Sabbath column.
-            $scaled = self::position() === 'rail-scaled';
-            $rail = embedded_css(get_template_directory() . self::RAIL_CSS);
-            if ($scaled) {
-                $rail .= embedded_css(get_template_directory() . self::RAIL_SCALED_CSS);
-            }
+            // Above 700px, where the Sabbath column stands beside the page.
+            $form = self::position() === 'rail-scaled' ? self::RAIL_SCALED_CSS : self::RAIL_STEPS_CSS;
+            $rail = embedded_css(get_template_directory() . self::RAIL_CSS)
+                . embedded_css(get_template_directory() . $form);
             if ($rail !== '') {
-                $css .= '@media (min-width:' . ($scaled ? 701 : 1001) . 'px){' . $rail . '}';
+                $css .= '@media (min-width:701px){' . $rail . '}';
             }
+        }
+        if (self::$shown) {
+            $css .= embedded_css(get_template_directory() . SideSections::CSS);
         }
         if ($css !== '') {
             wp_add_inline_style('adventistai-overrides', $css);
+        }
+    }
+
+    /** The strip of icons opens on a click; a few lines, so in the page itself. */
+    public static function script()
+    {
+        if (! self::$shown || self::position() !== 'rail') {
+            return;
+        }
+        $file = get_template_directory() . self::RAIL_JS;
+        $min = substr($file, 0, -3) . '.min.js';
+        $file = ! (defined('SCRIPT_DEBUG') && SCRIPT_DEBUG) && is_readable($min) ? $min : $file;
+        if (is_readable($file)) {
+            wp_print_inline_script_tag((string) file_get_contents($file));
         }
     }
 }

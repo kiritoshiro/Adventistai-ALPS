@@ -1,8 +1,8 @@
 /* Left side column (App\SidebarPosition, ALPS Theme Settings → POSTS OPTIONS →
  * Sidebar position → "Left side column", or its scaled form with
- * sidebar-rail-scaled.css after it). Embedded only when one of them is
- * chosen, inside a media query added there: above 1000px (where the article
- * and the sidebar sit side by side), or above 700px for the scaled form. Only
+ * sidebar-rail-scaled.css after it; the plain form has
+ * sidebar-rail-steps.css). Embedded only when one of them is chosen, inside
+ * a media query added there: above 700px. Only
  * on pages that show a sidebar (body class alps-has-rail, set by the
  * templates before <body> is printed).
  *
@@ -14,7 +14,7 @@
  * column is always as tall as the taller of the article and the widgets.
  */
 .alps-has-rail {
-  --alps-rail: clamp(17rem, 17vw, 22rem);
+  --alps-rail: 20rem;
 }
 /* .l-main is at least as tall as the window; on a short page the row
    grows to fill it, so the column still reaches the footer. */
