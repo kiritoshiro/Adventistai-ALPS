@@ -3,6 +3,16 @@ A record of the changes made to `ALPS for Wordpress`.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.43.2]
+### Changed
+- **The page header image has clean edges.** Its right edge faded into the blurred copy over 2rem; now both sides end in a straight line, also on pages with the sidebar on the right.
+
+### Added
+- **ALPS Theme Settings → GLOBAL → Fade the header image** brings the fade back. Off by default.
+
+### Fixed
+- On the Plugins screen, a plugin with a long name no longer squeezes the descriptions into a narrow column: names wrap.
+
 ## [3.43.1]
 ### Changed
 - **The page header image starts at the text line.** On pages without a side column the whole image stood at the edge of the content column, however wide the window; it now starts where the page's text starts (the centred 90rem measure plus the gutter), with the blurred copy on both sides, and so does its caption. Pages with a side column already lined up and are unchanged, as are narrow headers with the title under the image.

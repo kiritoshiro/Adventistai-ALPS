@@ -43,7 +43,7 @@
   }
 
   /* Sidebar right: title over the article, image after it from the line
-     between the columns, fading in from its left edge. */
+     between the columns (its optional fade is on the left edge). */
   .alps-has-sidebar:not(.alps-sidebar-left) .alps-hero__text {
     margin-left: calc(var(--alps-col-edge) + var(--site-gutter, 1.25rem) - var(--alps-text-inset));
     margin-right: var(--site-gutter, 1.25rem);
@@ -54,8 +54,7 @@
     flex: none;
     margin-left: 0;
     width: min(var(--alps-image-max), 100cqi - var(--alps-col-edge) - 0.62 * var(--alps-measure));
-    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2rem), transparent);
-    mask-image: linear-gradient(to left, #000 calc(100% - 2rem), transparent);
+    --alps-hero-fade: 270deg;
   }
 
   /* Sidebar left: image over the sidebar column, ending on the line between
