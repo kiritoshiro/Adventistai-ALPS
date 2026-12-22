@@ -48,7 +48,7 @@ foreach (['two sections' => "<h2>A</h2>$list<h2>B</h2>$list", 'text after the li
 }
 $cal = SideSections::content('<a href="https://adventistai.lt/kalendorius/" style="font-size:24px">Kalendorius</a> <div id="mec">x</div>');
 $check(str_contains($cal, '<h2 class="alps-side__title"><a href="https://adventistai.lt/kalendorius/">Kalendorius</a></h2></div> <div id="mec">x</div>'), 'a leading link becomes the title');
-foreach (['id="resources" class="wp-block-group"', 'class="wp-block-group my-links"', 'class="wp-block-group" style="color:red"'] as $attributes) {
+foreach (['id="resources" class="wp-block-group"', 'class="wp-block-group my-links"', 'class="wp-block-group is-style-shadow"', 'class="wp-block-group is-layout-flow is-style-shadow"', 'class="wp-block-group" style="color:red"'] as $attributes) {
     $own = "<div $attributes><h2>A</h2>$list</div>";
     $check(SideSections::content($own) === $own, "a group with $attributes: unchanged");
 }

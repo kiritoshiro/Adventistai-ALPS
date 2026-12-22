@@ -199,7 +199,7 @@ class SideSections
         // One heading, then one list, with or without a plain group around them:
         // a group or heading with an id, a style or a class of its own stays as it is.
         if (
-            preg_match('~^\s*(?:<div(?:\s+class="(?:(?:wp-block-|wp-widget-|wp-container-|is-)[\w-]+\s*)*")?>\s*)?<h[2-4](?![^>]*\sid=)[^>]*>(.*?)</h[2-4]>\s*(<ul\b.*</ul>)\s*(?:</div>\s*)?$~is', $html, $m)
+            preg_match('~^\s*(?:<div(?:\s+class="(?:(?:wp-block-group(?:-is-layout-[\w-]+|__inner-container)?|wp-widget-group__inner-blocks|wp-container-[\w-]+|is-layout-[\w-]+)(?=[\s"])\s*)*")?>\s*)?<h[2-4](?![^>]*\sid=)[^>]*>(.*?)</h[2-4]>\s*(<ul\b.*</ul>)\s*(?:</div>\s*)?$~is', $html, $m)
             && ! preg_match('~<h[1-6]\b|</ul>\s*<(?!/)~i', $m[2])
         ) {
             $title = self::plain($m[1]);
