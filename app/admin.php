@@ -41,6 +41,16 @@ add_action('admin_enqueue_scripts', function ($hook_suffix) {
     }
 });
 
+/**
+ * WordPress keeps plugin names on one line, so one long name takes the width of
+ * the description column on the Plugins screen.
+ */
+add_action('admin_enqueue_scripts', function ($hook_suffix) {
+    if ($hook_suffix === 'plugins.php') {
+        wp_add_inline_style('list-tables', '.plugins .plugin-title strong{white-space:normal}');
+    }
+});
+
 
 /**
  * Detect MEC files that make the plugin silently load theme-owned templates.

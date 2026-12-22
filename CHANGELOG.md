@@ -10,6 +10,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **"Left side column" is wider and gives way in steps.** 20rem (up to 24rem from 1600px) instead of 17rem, with smaller gaps. Between 1600 and 1200px the Sabbath column narrows from a seventh of the window to 4.5rem; between 1100 and 900px the side column narrows to 15rem; from 900 to 701px it is a strip of icons that opens over the article (`assets/css/sidebar-rail-steps.css`, `assets/js/side-column.js`). It used to go under the article from 1000px down; now from 700px. The other positions keep their widths.
 - **The front page stands on one grid.** Blocks share the same edges, gaps, section spacing and card frame; rows of videos stay in one line from 601px, article cards three, then two and one. Only on a front page with the latest-post slider block (`assets/css/front-page.css`).
 
+## [3.43.2]
+### Changed
+- **The page header image has clean edges.** Its right edge faded into the blurred copy over 2rem; now both sides end in a straight line, also on pages with the sidebar on the right.
+
+### Added
+- **ALPS Theme Settings → GLOBAL → Fade the header image** brings the fade back. Off by default.
+
+### Fixed
+- On the Plugins screen, a plugin with a long name no longer squeezes the descriptions into a narrow column: names wrap.
+
 ## [3.43.1]
 ### Changed
 - **The page header image starts at the text line.** On pages without a side column the whole image stood at the edge of the content column, however wide the window; it now starts where the page's text starts (the centred 90rem measure plus the gutter), with the blurred copy on both sides, and so does its caption. Pages with a side column already lined up and are unchanged, as are narrow headers with the title under the image.

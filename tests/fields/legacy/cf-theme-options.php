@@ -61,6 +61,13 @@ function crb_attach_theme_options()
             ->set_option_value('true')
             ->set_help_text(__('Select if you would like square buttons', 'alps'))
             ->set_width(33),
+        // Added in 3.43.2, after the move away from Carbon Fields. Defined here
+        // so compare.php checks it is read and stored in its format too.
+        Field
+            ::make('checkbox', 'header_image_fade', __('Fade the header image', 'alps'))
+            ->set_option_value('true')
+            ->set_help_text(__('Select to let the edge of the page header image fade into the background. Off: the image ends in a straight line.', 'alps'))
+            ->set_width(33),
         Field
             ::make('html', 'crb_statements_exp')
             ->set_html(__('<h3>Global Site Statements</h3><p style="font-size:16px">Both of these statements show up in the navigation drawer.</p>', 'alps')),
