@@ -11,6 +11,8 @@
    use !important in site-overrides.css, hence the flag here. */
 .c-page-header.alps-hero {
   --alps-hero-max: min(26rem, 60vh);
+  /* Where the page's text starts: the centred measure (90rem) plus the gutter. */
+  --alps-hero-x: calc(var(--site-gutter, 1.25rem) + max(0px, (100cqi - 90rem) / 2));
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -43,6 +45,7 @@
 }
 .alps-hero__media {
   flex: 0 1 auto;
+  margin-left: var(--alps-hero-x);
   width: calc(var(--alps-hero-max) * var(--alps-hero-ratio, 1.7778));
   min-width: 0;
   aspect-ratio: var(--alps-hero-ratio, 1.7778);
@@ -87,7 +90,7 @@
 .alps-hero__caption {
   position: relative;
   z-index: 1;
-  padding: 0.5rem var(--site-gutter, 1.25rem);
+  padding: 0.5rem var(--alps-hero-x);
   color: var(--alps-hero-ink, #fff);
 }
 @container alps-hero (max-width: 42rem) {
@@ -98,6 +101,7 @@
   }
   .alps-hero__media {
     flex: none;
+    margin-left: 0;
     width: min(100%, calc(var(--alps-hero-max) * var(--alps-hero-ratio, 1.7778)));
     -webkit-mask-image: none;
     mask-image: none;

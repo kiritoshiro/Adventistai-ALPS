@@ -52,6 +52,7 @@
   .alps-has-sidebar:not(.alps-sidebar-left) .alps-hero__media {
     order: 1;
     flex: none;
+    margin-left: 0;
     width: min(var(--alps-image-max), 100cqi - var(--alps-col-edge) - 0.62 * var(--alps-measure));
     -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2rem), transparent);
     mask-image: linear-gradient(to left, #000 calc(100% - 2rem), transparent);
