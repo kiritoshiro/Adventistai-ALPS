@@ -75,13 +75,13 @@ body.home .text .alps-epa-feeds {
   }
 }
 
-/* As many as fit: videos stay two in a row (site-overrides.css stacks columns
-   from 1100px down), cards three, then two and one across. */
+/* As many as fit: rows of videos stay in one line (site-overrides.css stacks
+   columns from 1100px down; other Columns blocks still do), cards three, then two and one across. */
 @media (min-width: 601px) {
-  body.home .text > .wp-block-columns:not(.is-not-stacked-on-mobile) {
+  body.home .text > .wp-block-columns:has(> .wp-block-column > .wpy-block) {
     flex-wrap: nowrap !important;
   }
-  body.home .text > .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column {
+  body.home .text > .wp-block-columns:has(> .wp-block-column > .wpy-block) > .wp-block-column {
     flex-basis: 0 !important;
   }
 }

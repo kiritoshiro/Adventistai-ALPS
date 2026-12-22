@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Side column widgets are cards with an icon and a title.** A widget made of a heading and a list of links folds (`<details>`, no script; the first three start open). Titled image widgets in a row that link to other sites share one section, „Mūsų svetainės“. The icon follows the title's words. Applies to both side widget areas at every Sidebar position; the widgets themselves are not edited (`app/SideSections.php`; filters `adventistai_side_section_icon`, `adventistai_side_sites_title`).
 ### Changed
 - **"Left side column" is wider and gives way in steps.** 20rem (up to 24rem from 1600px) instead of 17rem, with smaller gaps. Between 1600 and 1200px the Sabbath column narrows from a seventh of the window to 4.5rem; between 1100 and 900px the side column narrows to 15rem; from 900 to 701px it is a strip of icons that opens over the article (`assets/css/sidebar-rail-steps.css`, `assets/js/side-column.js`). It used to go under the article from 1000px down; now from 700px. The other positions keep their widths.
-- **The front page stands on one grid.** Blocks share the same edges, gaps, section spacing and card frame; videos stay two in a row from 601px, article cards three, then two and one. Only on a front page with the latest-post slider block (`assets/css/front-page.css`).
+- **The front page stands on one grid.** Blocks share the same edges, gaps, section spacing and card frame; rows of videos stay in one line from 601px, article cards three, then two and one. Only on a front page with the latest-post slider block (`assets/css/front-page.css`).
 
 ## [3.43.1]
 ### Changed

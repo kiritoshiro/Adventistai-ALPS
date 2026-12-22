@@ -171,6 +171,7 @@ class SideSections
         if ($run) {
             self::$run = $run;
             $title = (string) apply_filters('adventistai_side_sites_title', 'Mūsų svetainės', self::$area);
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns one of the SVGs in PATHS; the title is escaped.
             echo '<section class="c-widget c-widget_sites u-background-color--gray--light can-be--dark-dark">'
                 . '<details class="alps-side" open><summary class="alps-side__head">' . self::icon($title)
                 . '<h2 class="alps-side__title">' . esc_html($title) . '</h2></summary><div class="alps-side__sites">';
@@ -195,9 +196,10 @@ class SideSections
             return $html;
         }
 
-        // One heading, then one list, with or without a group around them.
+        // One heading, then one list, with or without a plain group around them:
+        // a group or heading with an id, a style or a class of its own stays as it is.
         if (
-            preg_match('~^\s*(?:<div[^>]*>\s*)?<h[2-4][^>]*>(.*?)</h[2-4]>\s*(<ul\b.*</ul>)\s*(?:</div>\s*)?$~is', $html, $m)
+            preg_match('~^\s*(?:<div(?:\s+class="(?:(?:wp-block-|wp-widget-|wp-container-|is-)[\w-]+\s*)*")?>\s*)?<h[2-4](?![^>]*\sid=)[^>]*>(.*?)</h[2-4]>\s*(<ul\b.*</ul>)\s*(?:</div>\s*)?$~is', $html, $m)
             && ! preg_match('~<h[1-6]\b|</ul>\s*<(?!/)~i', $m[2])
         ) {
             $title = self::plain($m[1]);
