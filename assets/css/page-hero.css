@@ -90,6 +90,12 @@
   padding: 0.5rem var(--alps-hero-x);
   color: var(--alps-hero-ink, #fff);
 }
+/* Optional (ALPS Theme Settings): the image's edge towards the title fades. */
+@container alps-hero (min-width: 42.01rem) {
+  .alps-hero--fade .alps-hero__media {
+    mask-image: linear-gradient(var(--alps-hero-fade, 90deg), #000 calc(100% - 2rem), transparent);
+  }
+}
 @container alps-hero (max-width: 42rem) {
   /* The title takes its own row here, so a tall image is kept shorter. */
   .alps-hero__row {

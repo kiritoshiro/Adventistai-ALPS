@@ -69,6 +69,9 @@ const logo_id = await page.inputValue('#alps-logo');
 check('media modal sets the logo ID', /^\d+$/.test(logo_id), logo_id);
 check('logo preview shown', await page.locator('[data-image] >> nth=0 >> img').count() === 1);
 
+check('header image without a fade by default', !(await page.isChecked('#alps-header_image_fade')));
+await page.check('#alps-header_image_fade');
+
 // POSTS OPTIONS
 await page.click('.nav-tab[data-tab="posts"]');
 await page.fill('#alps-posts_page_title', 'Home title from the test');
@@ -139,6 +142,7 @@ const values = {
   posts_page_title: await page.inputValue('#alps-posts_page_title'),
   posts_grid: await page.isChecked('#alps-posts_grid'),
   sidebar_position: await page.inputValue('#alps-sidebar_position'),
+  header_image_fade: await page.isChecked('#alps-header_image_fade'),
   sabbath_hide: await page.isChecked('#alps-sabbath_hide'),
   verse_rows: await page.locator('[data-rows="sabbath_timer_verses"] [data-row]').count(),
   verse_2: await page.inputValue('#alps-sabbath_timer_verses-1-sabbath_verse_text'),
@@ -155,7 +159,7 @@ const values = {
 };
 const expected = {
   theme_color: 'forest', dark_theme: true, site_branding_statement: 'Statement from the test', logo: logo_id,
-  posts_page_title: 'Home title from the test', posts_grid: false, sidebar_position: 'left', sabbath_hide: true, screens: true,
+  posts_page_title: 'Home title from the test', posts_grid: false, sidebar_position: 'left', header_image_fade: true, sabbath_hide: true, screens: true,
   verse_rows: 2, verse_2: 'Second verse from the test',
   footer_copyright: 'Copyright from the test', footer_en: 'Footer EN from the test', footer_rows: 1,
   city: 'Vilnius', circle: true, footer_logo_icon: '', avif: '60',

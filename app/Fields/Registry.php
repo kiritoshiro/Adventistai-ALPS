@@ -176,6 +176,8 @@ class Registry
             'dark_theme' => $check,
             'grid_lines' => $check,
             'square_buttons' => $check,
+            // Added in 3.43.2, after Carbon Fields (partials/image-header.blade.php)
+            'header_image_fade' => $check,
             'site_branding_statement' => ['type' => 'textarea', 'default' => __('An official website of the Seventh-day Adventist Church.', 'alps')],
             'global_branding_statement' => ['type' => 'textarea', 'default' => __('Seventh-day Adventists are devoted to helping people understand the Bible to find freedom, healing, and hope in Jesus.', 'alps')],
         ];

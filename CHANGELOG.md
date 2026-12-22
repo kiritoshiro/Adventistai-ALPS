@@ -5,7 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [3.43.2]
 ### Changed
-- **The page header image has clean edges.** Its right edge faded into the blurred copy over 2rem; now both sides end in a straight line.
+- **The page header image has clean edges.** Its right edge faded into the blurred copy over 2rem; now both sides end in a straight line, also on pages with the sidebar on the right.
+
+### Added
+- **ALPS Theme Settings → GLOBAL → Fade the header image** brings the fade back. Off by default.
 
 ### Fixed
 - On the Plugins screen, a plugin with a long name no longer squeezes the descriptions into a narrow column: names wrap.

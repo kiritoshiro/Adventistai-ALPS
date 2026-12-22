@@ -74,6 +74,7 @@ class SettingsPage
                 ['field', 'dark_theme', __('Dark Theme', 'alps'), __('Select if you would like the theme to be dark.', 'alps'), 33],
                 ['field', 'grid_lines', __('Grid Lines', 'alps'), __('Select if you would like show the grid lines.', 'alps'), 33],
                 ['field', 'square_buttons', __('Square Buttons', 'alps'), __('Select if you would like square buttons', 'alps'), 33],
+                ['field', 'header_image_fade', __('Fade the header image', 'alps'), __('Select to let the edge of the page header image fade into the background. Off: the image ends in a straight line.', 'alps'), 33],
                 ['html', __('<h3>Global Site Statements</h3><p style="font-size:16px">Both of these statements show up in the navigation drawer.</p>', 'alps')],
                 ['field', 'site_branding_statement', __('Site Branding Statement', 'alps'), __('Found in the navigation drawer', 'alps'), 50],
                 ['field', 'global_branding_statement', __('Global Branding Statement', 'alps'), __('Found in the navigation drawer', 'alps'), 50],
