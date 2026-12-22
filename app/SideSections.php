@@ -171,10 +171,10 @@ class SideSections
         if ($run) {
             self::$run = $run;
             $title = (string) apply_filters('adventistai_side_sites_title', 'Mūsų svetainės', self::$area);
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns one of the SVGs in PATHS; the title is escaped.
-            echo '<section class="c-widget c-widget_sites u-background-color--gray--light can-be--dark-dark">'
+            $html = '<section class="c-widget c-widget_sites u-background-color--gray--light can-be--dark-dark">'
                 . '<details class="alps-side" open><summary class="alps-side__head">' . self::icon($title)
                 . '<h2 class="alps-side__title">' . esc_html($title) . '</h2></summary><div class="alps-side__sites">';
+            echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns one of the SVGs in PATHS; the title is escaped.
         }
     }
 
